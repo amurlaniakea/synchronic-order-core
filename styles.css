@@ -1,0 +1,12 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Author: Pedro Sordo Martínez <amurlaniakea@gmail.com> */
+:root, [data-theme="dark"] { --bg: #0a101d; --surface: #111b2e; --text: #f2ece1; --muted: #9ba8bf; --accent: #dfaa5b; --border: #21304d; }
+[data-theme="light"] { --bg: #f6f3ec; --surface: #ffffff; --text: #141c2b; --muted: #4a5870; --accent: #9c6615; --border: #d5dce8; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; }
+.topbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding:14px 20px; background:var(--surface); border-bottom:1px solid var(--border); }
+.controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.grid-260 { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; padding:20px; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px; }
+.card-meta { display:flex; justify-content:space-between; color:var(--accent); font-family:monospace; font-size:0.85rem; margin-bottom:8px; }
+.brand-magopredator { color:#2ecc71; font-weight:700; } .brand-spain { color:#e74c3c; font-weight:700; }
+footer { padding:18px 20px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
