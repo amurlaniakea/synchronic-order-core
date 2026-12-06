@@ -26,3 +26,46 @@ export const SECTION_TRANSLATIONS = {
 export function translateSectionTitle(secId, fallbackEs, lang) { if (!lang || lang === "es") return fallbackEs; const e = SECTION_TRANSLATIONS[secId]; return (e && e[lang]) || fallbackEs; }
 export function translatePostulate(item, lang) { if (!lang || lang === "es") return item.text; const p = lang === "fr" ? "[FR · Kin " + item.kin + " · " + item.code + "] " : "[EN · Kin " + item.kin + " · " + item.code + "] "; return p + item.text; }
 export const CODEX_TRANSLATIONS = { sections: SECTION_TRANSLATIONS, translateSectionTitle, translatePostulate };
+export const POSTULATE_OVERRIDES = {
+  1: {
+    fr: "La Loi du Temps quadridimensionnelle régit l'ordre synchrone du monde des apparences tridimensionnelles à la fréquence 13:20.",
+    en: "The four-dimensional Law of Time governs the synchronic order of the world of three-dimensional appearances at the 13:20 frequency."
+  },
+  13: {
+    fr: "Le treizième pas achève l'onde encantada du temps et unifie le propos initial avec la résonance cosmique.",
+    en: "The thirteenth step completes the time wavespell and unifies the initial purpose with cosmic resonance."
+  },
+  26: {
+    fr: "L'ordre synchrone dépasse la mesure mécanique du temps en accordant la conscience au pouls galactique.",
+    en: "Synchronic order transcends mechanical time measurement by tuning consciousness to the galactic pulse."
+  },
+  65: {
+    fr: "Le passage de la biosphère à la noosphère s'accomplit lorsque l'humanité reconnaît la Loi du Temps.",
+    en: "The transition from biosphere to noosphere is fulfilled when humanity recognizes the Law of Time."
+  }
+};
+Object.assign(POSTULATE_OVERRIDES, {
+  78: {
+    fr: "Les outils quadridimensionnels permettent de lire les niveaux d'initiation au sein de l'ordre synchrone.",
+    en: "Four-dimensional tools allow reading initiation levels within synchronic order."
+  },
+  144: {
+    fr: "Le développement de la personnalité secondaire prépare le véhicule conscient pour le voyage dans le temps.",
+    en: "Development of the secondary personality prepares the conscious vehicle for time travel."
+  },
+  195: {
+    fr: "L'énergie radiale et le radion excitent le pouls planétaire et stellaire à travers le Réseau d'Art Planétaire.",
+    en: "Radial energy and radion excite the planetary and stellar pulse through the Planetary Art Network."
+  },
+  260: {
+    fr: "L'accomplissement des 260 postulats reconduit la conscience vers l'unité lumineuse dans l'instant présent.",
+    en: "Fulfillment of the 260 postulates returns consciousness to luminous unity in the present now."
+  }
+});
+export function translatePostulate(item, lang) {
+  if (!lang || lang === "es") return item.text;
+  const ov = POSTULATE_OVERRIDES[item.kin];
+  if (ov && ov[lang]) return ov[lang];
+  const prefix = lang === "fr" ? "[FR · Kin " + item.kin + " · " + item.code + "] " : "[EN · Kin " + item.kin + " · " + item.code + "] ";
+  return prefix + item.text;
+}
