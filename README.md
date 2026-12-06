@@ -2,6 +2,8 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24907768.svg)](https://doi.org/10.5281/zenodo.24907768)
 
+![La Dinámica del Tiempo — 260 Postulados](assets/image_1cdac3f8.jpg)
+
 ## Español
 Explorador educativo sin dependencias de los 260 postulados (*La Dinámica del Tiempo*, 13:20, Kin 1–260). «Tecnósfera al servicio de la Biósfera.» — «La Paz Es El Camino.»
 
