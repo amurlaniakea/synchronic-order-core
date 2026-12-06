@@ -2419,5 +2419,20 @@ const _origRenderAll = renderAll;
 renderAll = function() { _origRenderAll(); const s = document.getElementById("lang-switcher"); applyLanguage(s ? s.value : "es"); };
 document.addEventListener("DOMContentLoaded", () => { const s = document.getElementById("lang-switcher"); if (s) { s.addEventListener("change", () => renderAll()); } applyLanguage("es"); });
 </script>
+<script type="module">
+import { translateSectionTitle, translatePostulate } from "./data/translations.js";
+function applyCodexTr(lang) {
+  const sel = document.getElementById("section-select");
+  if (sel && typeof SECTIONS !== "undefined") Array.from(sel.options).forEach(o => { if (o.value === "all") return; const id = Number(o.value), s = SECTIONS[id]; if (s) o.textContent = "Sección " + id + " · " + translateSectionTitle(id, s.title, lang); });
+  if (typeof POSTULATES !== "undefined") {
+    document.querySelectorAll(".postulate-card").forEach(c => { const b = c.querySelector(".kin-badge"), t = c.querySelector(".card-body-text"); if (b && t) { const k = parseInt(b.textContent.replace(/\D+/g, ""), 10), p = POSTULATES.find(x => x.kin === k); if (p) t.textContent = translatePostulate(p, lang); } });
+    const ih = document.querySelector(".inspector-kin-hero"), is = document.querySelector(".inspector-section-title"), it = document.querySelector(".inspector-text");
+    if (ih) { const k = parseInt(ih.textContent.replace(/\D+/g, ""), 10), p = POSTULATES.find(x => x.kin === k); if (p) { if (is) is.textContent = translateSectionTitle(p.section, p.sectionTitle, lang); if (it) it.textContent = translatePostulate(p, lang); } }
+  }
+}
+const prev = typeof applyLanguage === "function" ? applyLanguage : null;
+window.applyLanguage = function(lang) { if (prev) prev(lang); applyCodexTr(lang); };
+const sw = document.getElementById("lang-switcher"); if (sw) applyCodexTr(sw.value);
+</script>
 </body>
 </html>
