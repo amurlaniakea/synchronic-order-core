@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "synchronic-order-core: Trilingual 0-deps Interactive Codex of the 260 Postulates"
+authors:
+  - family-names: "Sordo Martínez"
+    given-names: "Pedro"
+doi: "10.5281/zenodo.24907768"
+license: "AGPL-3.0-or-later"
+url: "https://amurlaniakea.github.io/synchronic-order-core/"
+repository-code: "https://github.com/amurlaniakea/synchronic-order-core"
