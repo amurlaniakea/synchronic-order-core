@@ -2386,5 +2386,38 @@ const _origRenderAll = renderAll;
 renderAll = function() { _origRenderAll(); const s = document.getElementById("lang-switcher"); applyLanguage(s ? s.value : "es"); };
 document.addEventListener("DOMContentLoaded", () => { const s = document.getElementById("lang-switcher"); if (s) { s.addEventListener("change", () => renderAll()); } applyLanguage("es"); });
 </script>
+<script>
+const UI_DICT = {
+  es: { coord:"Códice de Referencia · Frecuencia 13:20 · Ley del Tiempo", deck:"Código 0–19 · 20 Órdenes × 13 Pasos Lógicos · Kin 1 al Kin 260 · T(E) = Arte", epigraphAttr:"«Tormenta del No-Ego», Secc. 15, Verso 97 · Telektonon de Pacal Votan", kpi1:"Matriz Completa", kpi2:"Órdenes del Código", kpi3:"Ciclo de Estudio", kpi4:"Postulados Destacados", navLabel:"Navegación Directa · Código 0–19 (Sol a Tormenta)", leg1:"I. Estableciendo la Norma (0–6)", leg2:"II. Ejercitando la Norma (7–13)", leg3:"III. Practicando la Norma (14–19)", searchLbl:"Buscar texto, concepto o número de Kin", partLbl:"Parte del Tratado", secLbl:"Sección (0 a 19)", stepLbl:"Paso Lógico (1 al 13)", statLbl:"Estado de Estudio", allParts:"Todas las Partes (I–III)", allSecs:"Todas las Secciones (0–19)", allSteps:"Todos los Pasos (1–13)", allStats:"Todos los Postulados", stStudied:"Estudiados", stPending:"Pendientes de estudio", stStarred:"Destacados (★)", cards:"Tarjetas Organizadas", matrix:"Cuadro Matriz 20×13", table:"Cuadro Tabular", clear:"Limpiar Filtros", exp:"Exportar Progreso", rst:"Reiniciar Estudio", annexCoord:"Anexo Gráfico del Documento Original", annexTitle:"Cerebro Galáctico y Vehículo de Cristal de Doble Terminación", diag1:"1. Espectro Evolutivo: El Cerebro Galáctico — T(E) = Arte", diag2:"2. Vehículo de Cristal de Doble Terminación y Poder del 19", noteLbl:"Nota personal de estudio", notePh:"Anota tus reflexiones sobre este postulado…" },
+  fr: { coord:"Codex de Référence · Fréquence 13:20 · Loi du Temps", deck:"Code 0–19 · 20 Ordres × 13 Pas Logiques · Kin 1 au Kin 260 · T(E) = Art", epigraphAttr:"« Tempête du Non-Ego », Sect. 15, Verset 97 · Telektonon de Pacal Votan", kpi1:"Matrice Complète", kpi2:"Ordres du Code", kpi3:"Cycle d’Étude", kpi4:"Postulats Favoris", navLabel:"Navigation Directe · Code 0–19 (Soleil à Tempête)", leg1:"I. Établissant la Norme (0–6)", leg2:"II. Exerçant la Norme (7–13)", leg3:"III. Pratiquant la Norme (14–19)", searchLbl:"Rechercher texte, concept ou numéro de Kin", partLbl:"Partie du Traité", secLbl:"Section (0 à 19)", stepLbl:"Pas Logique (1 à 13)", statLbl:"État d’Étude", allParts:"Toutes les Parties (I–III)", allSecs:"Toutes les Sections (0–19)", allSteps:"Tous les Pas (1–13)", allStats:"Tous les Postulats", stStudied:"Étudiés", stPending:"À étudier", stStarred:"Favoris (★)", cards:"Cartes Organisées", matrix:"Matrice 20×13", table:"Tableau", clear:"Effacer Filtres", exp:"Exporter Progrès", rst:"Réinitialiser", annexCoord:"Annexe Graphique du Document Original", annexTitle:"Cerveau Galactique et Véhicule de Cristal à Double Terminaison", diag1:"1. Spectre Évolutif : Le Cerveau Galactique — T(E) = Art", diag2:"2. Véhicule de Cristal à Double Terminaison et Pouvoir du 19", noteLbl:"Note personnelle d’étude", notePh:"Notez vos réflexions sur ce postulat…" },
+  en: { coord:"Reference Codex · 13:20 Frequency · Law of Time", deck:"Code 0–19 · 20 Orders × 13 Logical Steps · Kin 1 to Kin 260 · T(E) = Art", epigraphAttr:"\"Storm of No-Ego\", Sec. 15, Verse 97 · Telektonon of Pacal Votan", kpi1:"Complete Matrix", kpi2:"Code Orders", kpi3:"Study Cycle", kpi4:"Starred Postulates", navLabel:"Direct Navigation · Code 0–19 (Sun to Storm)", leg1:"I. Establishing the Norm (0–6)", leg2:"II. Exercising the Norm (7–13)", leg3:"III. Practicing the Norm (14–19)", searchLbl:"Search text, concept or Kin number", partLbl:"Treatise Part", secLbl:"Section (0 to 19)", stepLbl:"Logical Step (1 to 13)", statLbl:"Study Status", allParts:"All Parts (I–III)", allSecs:"All Sections (0–19)", allSteps:"All Steps (1–13)", allStats:"All Postulates", stStudied:"Studied", stPending:"Pending study", stStarred:"Starred (★)", cards:"Organized Cards", matrix:"20×13 Matrix", table:"Table View", clear:"Clear Filters", exp:"Export Progress", rst:"Reset Study", annexCoord:"Graphic Appendix of the Original Document", annexTitle:"Galactic Brain and Double-Terminated Crystal Vehicle", diag1:"1. Evolutionary Spectrum: The Galactic Brain — T(E) = Art", diag2:"2. Double-Terminated Crystal Vehicle and Power of 19", noteLbl:"Personal study note", notePh:"Write your reflections on this postulate…" }
+};
+function applyLanguage(lang) {
+  const t = UI_DICT[lang] || UI_DICT.es;
+  document.documentElement.lang = lang;
+  const setTxt = (sel, txt) => { const el = document.querySelector(sel); if (el) el.textContent = txt; };
+  setTxt(".hero-header .coord-label", t.coord);
+  setTxt(".deck-brass", t.deck);
+  setTxt(".epigraph-attr", t.epigraphAttr);
+  const kpis = document.querySelectorAll(".kpi-label");
+  if (kpis[0]) kpis[0].textContent = t.kpi1; if (kpis[1]) kpis[1].textContent = t.kpi2; if (kpis[2]) kpis[2].textContent = t.kpi3; if (kpis[3]) kpis[3].textContent = t.kpi4;
+  setTxt(".index-panel .coord-label", t.navLabel);
+  const legs = document.querySelectorAll(".index-legend > span");
+  if (legs[0] && legs[0].lastChild) legs[0].lastChild.textContent = t.leg1; if (legs[1] && legs[1].lastChild) legs[1].lastChild.textContent = t.leg2; if (legs[2] && legs[2].lastChild) legs[2].lastChild.textContent = t.leg3;
+  setTxt("label[for=search-input]", t.searchLbl); setTxt("label[for=part-select]", t.partLbl); setTxt("label[for=section-select]", t.secLbl); setTxt("label[for=step-select]", t.stepLbl); setTxt("label[for=status-select]", t.statLbl);
+  setTxt("#part-select option[value=all]", t.allParts); setTxt("#section-select option[value=all]", t.allSecs); setTxt("#step-select option[value=all]", t.allSteps);
+  setTxt("#status-select option[value=all]", t.allStats); setTxt("#status-select option[value=studied]", t.stStudied); setTxt("#status-select option[value=pending]", t.stPending); setTxt("#status-select option[value=starred]", t.stStarred);
+  setTxt("#btn-view-cards", t.cards); setTxt("#btn-view-matrix", t.matrix); setTxt("#btn-view-table", t.table);
+  const actBtns = document.querySelectorAll(".toolbar-actions .btn-secondary");
+  if (actBtns[0]) actBtns[0].textContent = t.clear; if (actBtns[1]) actBtns[1].textContent = t.exp; if (actBtns[2] && actBtns[2].dataset.armed !== "true") actBtns[2].textContent = t.rst;
+  const diagPanels = document.querySelectorAll("section.panel"); const annex = diagPanels[1];
+  if (annex) { const c = annex.querySelector(".coord-label"); const h2 = annex.querySelector("h2.section-title"); const subs = annex.querySelectorAll(".diagrams-grid > div > p.coord-label"); if (c) c.textContent = t.annexCoord; if (h2) h2.textContent = t.annexTitle; if (subs[0]) subs[0].textContent = t.diag1; if (subs[1]) subs[1].textContent = t.diag2; }
+  const noteLbl = document.querySelector("label[for=kin-note-area]"); if (noteLbl) noteLbl.textContent = t.noteLbl + " (Kin " + appState.selectedKin + ")";
+  const noteArea = document.getElementById("kin-note-area"); if (noteArea) noteArea.placeholder = t.notePh;
+}
+const _origRenderAll = renderAll;
+renderAll = function() { _origRenderAll(); const s = document.getElementById("lang-switcher"); applyLanguage(s ? s.value : "es"); };
+document.addEventListener("DOMContentLoaded", () => { const s = document.getElementById("lang-switcher"); if (s) { s.addEventListener("change", () => renderAll()); } applyLanguage("es"); });
+</script>
 </body>
 </html>
