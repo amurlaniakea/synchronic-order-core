@@ -2361,6 +2361,30 @@
 
     document.addEventListener(`DOMContentLoaded`, initApp);
   </script>
-<script>const I18N_UI={es:{cards:"Tarjetas Organizadas",matrix:"Cuadro Matriz 20×13",table:"Cuadro Tabular",clear:"Limpiar Filtros",exp:"Exportar Progreso",rst:"Reiniciar Estudio"},fr:{cards:"Cartes Organisées",matrix:"Matrice 20×13",table:"Tableau",clear:"Effacer Filtres",exp:"Exporter Progrès",rst:"Réinitialiser"},en:{cards:"Organized Cards",matrix:"20×13 Matrix",table:"Table View",clear:"Clear Filters",exp:"Export Progress",rst:"Reset Study"}};function toggleDocTheme(){const el=document.documentElement;const next=el.getAttribute("data-theme")==="dark"?"light":"dark";el.setAttribute("data-theme",next);}document.addEventListener("DOMContentLoaded",()=>{const s=document.getElementById("lang-switcher");if(s)s.addEventListener("change",e=>{const l=e.target.value;document.documentElement.lang=l;const d=I18N_UI[l]||I18N_UI.es;const b1=document.getElementById("btn-view-cards");const b2=document.getElementById("btn-view-matrix");const b3=document.getElementById("btn-view-table");if(b1)b1.textContent=d.cards;if(b2)b2.textContent=d.matrix;if(b3)b3.textContent=d.table;});});</script>
+<script>
+const UI_DICT = {
+  es: { coord:"Códice de Referencia · Frecuencia 13:20 · Ley del Tiempo", deck:"Código 0–19 · 20 Órdenes × 13 Pasos Lógicos · Kin 1 al Kin 260 · T(E) = Arte", kpi1:"Matriz Completa", kpi2:"Órdenes del Código", kpi3:"Ciclo de Estudio", kpi4:"Postulados Destacados", searchLbl:"Buscar texto, concepto o número de Kin", partLbl:"Parte del Tratado", secLbl:"Sección (0 a 19)", stepLbl:"Paso Lógico (1 al 13)", statLbl:"Estado de Estudio", allParts:"Todas las Partes (I–III)", allSecs:"Todas las Secciones (0–19)", allSteps:"Todos los Pasos (1–13)", allStats:"Todos los Postulados", stStudied:"Estudiados", stPending:"Pendientes de estudio", stStarred:"Destacados (★)", cards:"Tarjetas Organizadas", matrix:"Cuadro Matriz 20×13", table:"Cuadro Tabular", clear:"Limpiar Filtros", exp:"Exportar Progreso", rst:"Reiniciar Estudio", studyBtn:"Estudiar", studiedBtn:"✓ Estudiado", starBtn:"☆ Destacar", starredBtn:"★ Destacado", inMatrix:"En Matriz →", prevKin:"← Kin Anterior", nextKin:"Kin Siguiente →", secWord:"Sección", stepWord:"Paso", partWord:"Parte", ofWord:"de", showing:"Mostrando", postulates:"postulados", completed:"completado" },
+  fr: { coord:"Codex de Référence · Fréquence 13:20 · Loi du Temps", deck:"Code 0–19 · 20 Ordres × 13 Pas Logiques · Kin 1 au Kin 260 · T(E) = Art", kpi1:"Matrice Complète", kpi2:"Ordres du Code", kpi3:"Cycle d’Étude", kpi4:"Postulats Favoris", searchLbl:"Rechercher texte, concept ou numéro de Kin", partLbl:"Partie du Traité", secLbl:"Section (0 à 19)", stepLbl:"Pas Logique (1 à 13)", statLbl:"État d’Étude", allParts:"Toutes les Parties (I–III)", allSecs:"Toutes les Sections (0–19)", allSteps:"Tous les Pas (1–13)", allStats:"Tous les Postulats", stStudied:"Étudiés", stPending:"À étudier", stStarred:"Favoris (★)", cards:"Cartes Organisées", matrix:"Matrice 20×13", table:"Tableau", clear:"Effacer Filtres", exp:"Exporter Progrès", rst:"Réinitialiser", studyBtn:"Étudier", studiedBtn:"✓ Étudié", starBtn:"☆ Favori", starredBtn:"★ Favori", inMatrix:"Dans Matrice →", prevKin:"← Kin Précédent", nextKin:"Kin Suivant →", secWord:"Section", stepWord:"Pas", partWord:"Partie", ofWord:"sur", showing:"Affichage", postulates:"postulats", completed:"terminé" },
+  en: { coord:"Reference Codex · 13:20 Frequency · Law of Time", deck:"Code 0–19 · 20 Orders × 13 Logical Steps · Kin 1 to Kin 260 · T(E) = Art", kpi1:"Complete Matrix", kpi2:"Code Orders", kpi3:"Study Cycle", kpi4:"Starred Postulates", searchLbl:"Search text, concept or Kin number", partLbl:"Treatise Part", secLbl:"Section (0 to 19)", stepLbl:"Logical Step (1 to 13)", statLbl:"Study Status", allParts:"All Parts (I–III)", allSecs:"All Sections (0–19)", allSteps:"All Steps (1–13)", allStats:"All Postulates", stStudied:"Studied", stPending:"Pending study", stStarred:"Starred (★)", cards:"Organized Cards", matrix:"20×13 Matrix", table:"Table View", clear:"Clear Filters", exp:"Export Progress", rst:"Reset Study", studyBtn:"Study", studiedBtn:"✓ Studied", starBtn:"☆ Star", starredBtn:"★ Starred", inMatrix:"In Matrix →", prevKin:"← Prev Kin", nextKin:"Next Kin →", secWord:"Section", stepWord:"Step", partWord:"Part", ofWord:"of", showing:"Showing", postulates:"postulates", completed:"completed" }
+};
+function applyLanguage(lang) {
+  const t = UI_DICT[lang] || UI_DICT.es;
+  document.documentElement.lang = lang;
+  const setTxt = (sel, txt) => { const el = document.querySelector(sel); if (el) el.textContent = txt; };
+  setTxt(".hero-header .coord-label", t.coord);
+  setTxt(".deck-brass", t.deck);
+  const kpis = document.querySelectorAll(".kpi-label");
+  if (kpis[0]) kpis[0].textContent = t.kpi1; if (kpis[1]) kpis[1].textContent = t.kpi2; if (kpis[2]) kpis[2].textContent = t.kpi3; if (kpis[3]) kpis[3].textContent = t.kpi4;
+  setTxt("label[for=search-input]", t.searchLbl); setTxt("label[for=part-select]", t.partLbl); setTxt("label[for=section-select]", t.secLbl); setTxt("label[for=step-select]", t.stepLbl); setTxt("label[for=status-select]", t.statLbl);
+  setTxt("#part-select option[value=all]", t.allParts); setTxt("#section-select option[value=all]", t.allSecs); setTxt("#step-select option[value=all]", t.allSteps);
+  setTxt("#status-select option[value=all]", t.allStats); setTxt("#status-select option[value=studied]", t.stStudied); setTxt("#status-select option[value=pending]", t.stPending); setTxt("#status-select option[value=starred]", t.stStarred);
+  setTxt("#btn-view-cards", t.cards); setTxt("#btn-view-matrix", t.matrix); setTxt("#btn-view-table", t.table);
+  const actBtns = document.querySelectorAll(".toolbar-actions .btn-secondary");
+  if (actBtns[0]) actBtns[0].textContent = t.clear; if (actBtns[1]) actBtns[1].textContent = t.exp; if (actBtns[2] && actBtns[2].dataset.armed !== "true") actBtns[2].textContent = t.rst;
+}
+const _origRenderAll = renderAll;
+renderAll = function() { _origRenderAll(); const s = document.getElementById("lang-switcher"); applyLanguage(s ? s.value : "es"); };
+document.addEventListener("DOMContentLoaded", () => { const s = document.getElementById("lang-switcher"); if (s) { s.addEventListener("change", () => renderAll()); } applyLanguage("es"); });
+</script>
 </body>
 </html>
