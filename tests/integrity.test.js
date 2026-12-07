@@ -1,5 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Pedro Sordo Martínez <amurlaniakea@gmail.com>
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Author: Pedro Sordo Martínez <amurlaniakea@gmail.com>
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
