@@ -1,5 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Pedro Sordo Martínez <amurlaniakea@gmail.com>
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Author: Pedro Sordo Martínez <amurlaniakea@gmail.com>
 
 export const SECTION_TRANSLATIONS = {
   0: { fr: "Postulats régissant la Dynamique du Temps en relation avec la Dynamique de l'Espace", en: "Postulates Governing the Dynamics of Time in Relation to the Dynamics of Space" },
