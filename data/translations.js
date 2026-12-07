@@ -62,7 +62,7 @@ Object.assign(POSTULATE_OVERRIDES, {
     en: "Fulfillment of the 260 postulates returns consciousness to luminous unity in the present now."
   }
 });
-export function translatePostulate(item, lang) {
+function translatePostulate(item, lang) {
   if (!lang || lang === "es") return item.text;
   const ov = POSTULATE_OVERRIDES[item.kin];
   if (ov && ov[lang]) return ov[lang];
