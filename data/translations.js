@@ -164,6 +164,10 @@ Object.assign(POSTULATE_OVERRIDES, {
          en: "Unity of the unified field reunites synchronic order and consciousness in the harmony of time." }
 });
 
+Object.assign(POSTULATE_OVERRIDES, {
+  129: { fr: "L'ordre synchrone aligne la mémoire cosmique avec l'action consciente.", en: "Synchronic order aligns cosmic memory with conscious action." }
+});
+
 export function translatePostulate(item, lang) {
   if (!lang || lang === "es") return item.text;
   const ov = typeof POSTULATE_OVERRIDES !== "undefined" ? POSTULATE_OVERRIDES[item.kin] : null;
