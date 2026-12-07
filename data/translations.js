@@ -101,6 +101,25 @@ Object.assign(POSTULATE_OVERRIDES, {
   }
 });
 
+Object.assign(POSTULATE_OVERRIDES, {
+  64: {
+    fr: "La loi du temps accorde le passage de la biosphère à la noosphère par l'ordre synchrone.",
+    en: "The law of time tunes the passage from biosphere to noosphere through synchronic order."
+  },
+  117: {
+    fr: "La personnalité secondaire agit comme véhicule conscient dans le champ de la quatrième dimension.",
+    en: "The secondary personality acts as a conscious vehicle within the fourth-dimensional field."
+  },
+  182: {
+    fr: "L'excitation et l'évolution stellaires révèlent l'ordre unifié à travers les cycles de lumière.",
+    en: "Stellar excitation and evolution reveal unified order across cycles of light."
+  },
+  234: {
+    fr: "Les visites aux univers parallèles et aux cerveaux galactiques unifient la mémoire cosmique.",
+    en: "Visits to parallel universes and galactic brains unify cosmic memory."
+  }
+});
+
 export function translatePostulate(item, lang) {
   if (!lang || lang === "es") return item.text;
   const ov = typeof POSTULATE_OVERRIDES !== "undefined" ? POSTULATE_OVERRIDES[item.kin] : null;
