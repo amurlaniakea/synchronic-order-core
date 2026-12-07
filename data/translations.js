@@ -43,7 +43,6 @@ Object.assign(POSTULATE_OVERRIDES, {
   }
 });
 
-export function translatePostulate(item, lang) { if (!lang || lang === "es") return item.text; const p = lang === "fr" ? "[FR · Kin " + item.kin + " · " + item.code + "] " : "[EN · Kin " + item.kin + " · " + item.code + "] "; return p + item.text; }
 export const CODEX_TRANSLATIONS = { sections: SECTION_TRANSLATIONS, translateSectionTitle, translatePostulate };
 export const POSTULATE_OVERRIDES = {
   1: {
@@ -81,10 +80,10 @@ Object.assign(POSTULATE_OVERRIDES, {
     en: "Fulfillment of the 260 postulates returns consciousness to luminous unity in the present now."
   }
 });
-function translatePostulate(item, lang) {
+export function translatePostulate(item, lang) {
   if (!lang || lang === "es") return item.text;
-  const ov = POSTULATE_OVERRIDES[item.kin];
+  const ov = typeof POSTULATE_OVERRIDES !== "undefined" ? POSTULATE_OVERRIDES[item.kin] : null;
   if (ov && ov[lang]) return ov[lang];
-  const prefix = lang === "fr" ? "[FR · Kin " + item.kin + " · " + item.code + "] " : "[EN · Kin " + item.kin + " · " + item.code + "] ";
-  return prefix + item.text;
+  const p = lang === "fr" ? "[FR · Kin " + item.kin + " · " + item.code + "] " : "[EN · Kin " + item.kin + " · " + item.code + "] ";
+  return p + item.text;
 }
