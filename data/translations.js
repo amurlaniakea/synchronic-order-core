@@ -131,6 +131,17 @@ Object.assign(POSTULATE_OVERRIDES, {
          en: "Unity of the unified field gathers synchronic order and consciousness in the eternal present." }
 });
 
+Object.assign(POSTULATE_OVERRIDES, {
+  90: { fr: "L'ordre synchrone harmonise la résonance planétaire et la mémoire du temps à travers le rythme.",
+        en: "Synchronic order harmonizes planetary resonance and the memory of time through rhythm." },
+  143: { fr: "Le champ de la quatrième dimension relie la conscience synchrone à la clarté de l'ordre cosmique.",
+         en: "The fourth-dimensional field links synchronic consciousness with the clarity of cosmic order." },
+  208: { fr: "L'évolution stellaire et le champ galactique s'unissent dans l'éveil de la conscience synchrone.",
+         en: "Stellar evolution and the galactic field unite in the awakening of synchronic consciousness." },
+  259: { fr: "L'unité du champ unifié révèle l'ordre synchrone intégral dans la transparence du présent.",
+         en: "Unity of the unified field reveals integral synchronic order in the clarity of the present." }
+});
+
 export function translatePostulate(item, lang) {
   if (!lang || lang === "es") return item.text;
   const ov = typeof POSTULATE_OVERRIDES !== "undefined" ? POSTULATE_OVERRIDES[item.kin] : null;
