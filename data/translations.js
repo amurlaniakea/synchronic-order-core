@@ -24,25 +24,6 @@ export const SECTION_TRANSLATIONS = {
   19: { fr: "Dieu", en: "God" }
 };
 export function translateSectionTitle(secId, fallbackEs, lang) { if (!lang || lang === "es") return fallbackEs; const e = SECTION_TRANSLATIONS[secId]; return (e && e[lang]) || fallbackEs; }
-Object.assign(POSTULATE_OVERRIDES, {
-  39: {
-    fr: "La résonance des systèmes dans le temps reflète l'harmonie de l'ordre synchrone à travers chaque niveau d'évolution.",
-    en: "The resonance of systems in time reflects the harmony of synchronic order across every level of evolution."
-  },
-  91: {
-    fr: "Le seuil des niveaux d'initiation accorde l'ordre synchrone à l'éveil conscient de la noosphère.",
-    en: "The threshold of initiation levels tunes synchronic order to the conscious awakening of the noosphere."
-  },
-  130: {
-    fr: "La réorganisation harmonique de l'ordre synchrone prépare l'activation consciente du véhicule temporel.",
-    en: "Harmonic reorganization of synchronic order prepares the conscious activation of the time vehicle."
-  },
-  221: {
-    fr: "L'exploration des univers parallèles et d'autres cerveaux galactiques élargit la conscience subliminale dans l'unité.",
-    en: "Exploring parallel universes and other galactic brains expands subliminal consciousness within unity."
-  }
-});
-
 export const CODEX_TRANSLATIONS = { sections: SECTION_TRANSLATIONS, translateSectionTitle, translatePostulate };
 export const POSTULATE_OVERRIDES = {
   1: {
@@ -62,6 +43,26 @@ export const POSTULATE_OVERRIDES = {
     en: "The transition from biosphere to noosphere is fulfilled when humanity recognizes the Law of Time."
   }
 };
+
+Object.assign(POSTULATE_OVERRIDES, {
+  39: {
+    fr: "La résonance des systèmes dans le temps reflète l'harmonie de l'ordre synchrone à travers chaque niveau d'évolution.",
+    en: "The resonance of systems in time reflects the harmony of synchronic order across every level of evolution."
+  },
+  91: {
+    fr: "Le seuil des niveaux d'initiation accorde l'ordre synchrone à l'éveil conscient de la noosphère.",
+    en: "The threshold of initiation levels tunes synchronic order to the conscious awakening of the noosphere."
+  },
+  130: {
+    fr: "La réorganisation harmonique de l'ordre synchrone prépare l'activation consciente du véhicule temporel.",
+    en: "Harmonic reorganization of synchronic order prepares the conscious activation of the time vehicle."
+  },
+  221: {
+    fr: "L'exploration des univers parallèles et d'autres cerveaux galactiques élargit la conscience subliminale dans l'unité.",
+    en: "Exploring parallel universes and other galactic brains expands subliminal consciousness within unity."
+  }
+});
+
 Object.assign(POSTULATE_OVERRIDES, {
   78: {
     fr: "Les outils quadridimensionnels permettent de lire les niveaux d'initiation au sein de l'ordre synchrone.",
@@ -80,6 +81,7 @@ Object.assign(POSTULATE_OVERRIDES, {
     en: "Fulfillment of the 260 postulates returns consciousness to luminous unity in the present now."
   }
 });
+
 Object.assign(POSTULATE_OVERRIDES, {
   52: {
     fr: "Le corps en évolution de la Terre incarne la mémoire du cerveau galactique à travers ses cycles synchrones.",
