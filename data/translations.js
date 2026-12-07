@@ -80,6 +80,25 @@ Object.assign(POSTULATE_OVERRIDES, {
     en: "Fulfillment of the 260 postulates returns consciousness to luminous unity in the present now."
   }
 });
+Object.assign(POSTULATE_OVERRIDES, {
+  52: {
+    fr: "Le corps en évolution de la Terre incarne la mémoire du cerveau galactique à travers ses cycles synchrones.",
+    en: "The evolving body of Earth embodies the memory of the galactic brain through its synchronic cycles."
+  },
+  104: {
+    fr: "L'ordre synchrone harmonique aligne le rythme biologique et planétaire sur la fréquence 13:20.",
+    en: "Harmonic synchronic order aligns biological and planetary rhythm with the 13:20 frequency."
+  },
+  169: {
+    fr: "La conscience subliminale s'éveille comme ordre synchrone lorsque l'attention se libère de la fragmentation.",
+    en: "Subliminal consciousness awakens as synchronic order when attention is freed from fragmentation."
+  },
+  247: {
+    fr: "L'unité du champ galactique réunit les dimensions et la conscience dans la transparence du présent.",
+    en: "Unity of the galactic field brings dimensions and consciousness together in the clarity of the present."
+  }
+});
+
 export function translatePostulate(item, lang) {
   if (!lang || lang === "es") return item.text;
   const ov = typeof POSTULATE_OVERRIDES !== "undefined" ? POSTULATE_OVERRIDES[item.kin] : null;
