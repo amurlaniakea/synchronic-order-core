@@ -1,9 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it using these metadata."
-title: "synchronic-order-core: Trilingual 0-deps Interactive Codex of the 260 Postulates"
+title: "synchronic-order-core: Códice interactivo sin dependencias de los 260 postulados (en español)"
+abstract: "Explorador educativo sin dependencias de los 260 postulados de La Dinámica del Tiempo (frecuencia 13:20, Kin 1–260), clasificados por Kin, Sección, Paso y Parte. Todo el contenido y la interfaz están únicamente en español; quien lo necesite en otro idioma puede traducir la página desde su navegador. English: zero-dependency educational explorer of the 260 postulates of Dynamics of Time (13:20 frequency, Kin 1–260); content and interface are in Spanish only."
 authors:
   - family-names: "Sordo Martínez"
     given-names: "Pedro"
+version: "1.1.0"
+date-released: "2026-12-18"
 doi: "10.5281/zenodo.24907768"
 license: "AGPL-3.0-or-later"
 url: "https://amurlaniakea.github.io/synchronic-order-core/"
