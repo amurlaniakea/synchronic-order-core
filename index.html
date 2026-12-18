@@ -1021,7 +1021,7 @@
       }
     }
   
-    [data-theme="light"] { --background: #f6f3ec; --surface-container-low: #ebe5d8; --surface-container: #ffffff; --surface-container-high: #e3dccb; --on-surface: #141c2b; --on-surface-variant: #4a5870; --outline: #7c90b3; --outline-variant: #c8d1e0; --primary: #9c6615; --on-primary: #ffffff; --tertiary: #176a96; }
+    [data-theme="light"] { --background: #f6f3ec; --surface-container-low: #ebe5d8; --surface-container: #ffffff; --surface-container-high: #e3dccb; --on-surface: #141c2b; --on-surface-variant: #4a5870; --outline: #7c90b3; --outline-variant: #c8d1e0; --primary: #9c6615; --on-primary: #ffffff; --tertiary: #176a96; --positive: #1f7a55; --warning: #b5482c; --error: #b3261e; --focus: #9c6615; --data-1: #9c6615; --data-2: #176a96; --data-3: #1f7a55; --data-4: #b5482c; --panel-highlight: inset 0 1px 0 rgba(20, 28, 43, 0.06); color-scheme: light; }
     .ui-bar { max-width:1360px; margin:0 auto; padding:10px 24px 0; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; font-family:var(--font-label); font-size:0.75rem; }
     .ui-controls { display:flex; gap:8px; align-items:center; }
     .brand-mp { color:#2ecc71; font-weight:700; } .brand-es { color:#e74c3c; font-weight:700; }
@@ -2360,6 +2360,15 @@
     }
 
     document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+  <script>
+    function toggleDocTheme() {
+      var root = document.documentElement;
+      var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      var btn = document.getElementById("theme-switcher");
+      if (btn) btn.setAttribute("aria-pressed", next === "light" ? "true" : "false");
+    }
   </script>
 </body>
 </html>
