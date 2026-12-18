@@ -7,7 +7,7 @@ authors:
     given-names: "Pedro"
 version: "1.1.0"
 date-released: "2026-12-18"
-doi: "10.5281/zenodo.24907768"
+doi: "10.5281/zenodo.24907767"
 license: "AGPL-3.0-or-later"
 url: "https://amurlaniakea.github.io/synchronic-order-core/"
 repository-code: "https://github.com/amurlaniakea/synchronic-order-core"
