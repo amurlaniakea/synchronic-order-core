@@ -10,11 +10,9 @@ Live Demo: [https://amurlaniakea.github.io/synchronic-order-core/](https://amurl
 ## Español
 Explorador educativo sin dependencias de los 260 postulados (*La Dinámica del Tiempo*, 13:20, Kin 1–260). «Tecnósfera al servicio de la Biósfera.» — «La Paz Es El Camino.»
 
-## Français
-Explorateur pédagogique sans dépendances des 260 postulats (*La Dynamique du Temps*, 13:20, Kin 1–260).
+El texto está únicamente en español. Si lo necesitas en otro idioma, puedes traducir la página desde tu navegador.
 
-## English
-Zero-dependency educational explorer of the 260 postulates (*Dynamics of Time*, 13:20, Kin 1–260).
+Blog del autor: [dev.to/magopredator](https://dev.to/magopredator)
 
 DOI: https://doi.org/10.5281/zenodo.24907768 · Autor: Pedro Sordo Martínez <amurlaniakea@gmail.com> · Licencia: AGPL-3.0-or-later · https://github.com/amurlaniakea/synchronic-order-core
 
